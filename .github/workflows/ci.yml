@@ -52,7 +52,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_BASE_PATH: ''
 
       - name: Analyze
         run: npm run analyze
