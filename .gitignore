@@ -1,0 +1,6 @@
+node_modules/
+.askr/
+dist/
+.dist*/
+..dist*/
+.DS_Store
