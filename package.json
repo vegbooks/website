@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@askrjs/cli": "0.0.23",
-    "@askrjs/vite": "0.0.13",
+    "@askrjs/vite": "0.2.2",
     "@types/node": "^26.2.0",
     "image-size": "^2.0.2",
     "parse5": "^8.0.1",
