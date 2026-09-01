@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@askrjs/askr": "0.0.91",
-    "@askrjs/lucide": "^0.0.9",
+    "@askrjs/lucide": "^0.2.1",
     "@askrjs/themes": "^0.0.25"
   },
   "devDependencies": {
