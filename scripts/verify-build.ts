@@ -12,14 +12,17 @@ type Element = DefaultTreeAdapterMap['element'];
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 assert(existsSync(dist), 'dist does not exist');
-const htmlFiles = walk(dist).filter((file) => basenameIsIndex(file));
+const notFoundFile = join(dist, '404.html');
+const htmlFiles = walk(dist).filter(
+  (file) => basenameIsIndex(file) || file === notFoundFile
+);
 assert(
   htmlFiles.length === generatedRouteCount,
   `expected ${generatedRouteCount} generated pages, found ${htmlFiles.length}`
 );
 
 for (const file of htmlFiles) {
-  const route = routeForFile(file);
+  const route = file === notFoundFile ? '/404/' : routeForFile(file);
   const html = readFileSync(file, 'utf8');
   const document = parse(html);
   const titles = findAll(document, (element) => element.tagName === 'title');

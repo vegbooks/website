@@ -54,9 +54,7 @@ export function EditorialRoutePage() {
 
 export function DirectoryRoutePage() {
   const data = routeData<DirectoryRouteData>();
-  const contributorEditorial = data.manifest.editorials.find(
-    (page) => page.slug === 'contributors'
-  );
+  const { contributorEditorial } = data;
   return (
     <ContentLayout
       width="wide"
@@ -69,7 +67,7 @@ export function DirectoryRoutePage() {
         </header>
         {data.kind === 'topics' && (
           <ul class="term-directory term-directory--topics">
-            {data.manifest.topics.map((topic) => (
+            {data.topics.map((topic) => (
               <li key={topic.slug}>
                 <SiteLink href={topic.url}>{topic.name}</SiteLink>{' '}
                 <span>({topic.count})</span>
@@ -80,7 +78,7 @@ export function DirectoryRoutePage() {
         {data.kind === 'contributors' && (
           <>
             <ul class="term-directory">
-              {data.manifest.reviewers.map((reviewer) => (
+              {data.reviewers.map((reviewer) => (
                 <li key={reviewer.slug}>
                   <SiteLink href={reviewer.url}>{reviewer.name}</SiteLink>{' '}
                   <span>({reviewer.count})</span>
@@ -103,7 +101,7 @@ export function DirectoryRoutePage() {
         )}
         {data.kind === 'archive' && (
           <ul class="year-directory">
-            {data.manifest.years.map((year) => (
+            {data.years.map((year) => (
               <li key={year.year}>
                 <SiteLink href={year.url}>{year.year}</SiteLink>
                 <span>{year.count} reviews</span>

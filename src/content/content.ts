@@ -18,7 +18,19 @@ export interface DirectoryRouteData {
   kind: 'topics' | 'contributors' | 'archive' | 'media';
   title: string;
   description: string;
-  manifest: ContentManifest;
+  topics: readonly Pick<
+    ContentManifest['topics'][number],
+    'slug' | 'name' | 'url' | 'count'
+  >[];
+  reviewers: readonly Pick<
+    ContentManifest['reviewers'][number],
+    'slug' | 'name' | 'url' | 'count'
+  >[];
+  years: readonly Pick<
+    ContentManifest['years'][number],
+    'year' | 'url' | 'count'
+  >[];
+  contributorEditorial?: EditorialPage;
   sidebar: SidebarModel;
 }
 
@@ -171,7 +183,41 @@ export async function loadDirectory(
       description: 'Browse every non-book media category on Vegbooks.',
     },
   }[kind];
-  return { kind, ...content, manifest, sidebar: buildSidebar(manifest) };
+  const topics =
+    kind === 'topics'
+      ? manifest.topics.map(({ slug, name, url, count }) => ({
+          slug,
+          name,
+          url,
+          count,
+        }))
+      : [];
+  const reviewers =
+    kind === 'contributors'
+      ? manifest.reviewers.map(({ slug, name, url, count }) => ({
+          slug,
+          name,
+          url,
+          count,
+        }))
+      : [];
+  const years =
+    kind === 'archive'
+      ? manifest.years.map(({ year, url, count }) => ({ year, url, count }))
+      : [];
+  const contributorEditorial =
+    kind === 'contributors'
+      ? manifest.editorials.find((page) => page.slug === 'contributors')
+      : undefined;
+  return {
+    kind,
+    ...content,
+    topics,
+    reviewers,
+    years,
+    ...(contributorEditorial && { contributorEditorial }),
+    sidebar: buildSidebar(manifest),
+  };
 }
 
 export async function loadEditorial(slug: string): Promise<EditorialRouteData> {

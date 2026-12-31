@@ -3,7 +3,7 @@ import { renderToStringSync } from '@askrjs/askr/ssr';
 import { imageSize } from 'image-size';
 import { deliveryImagePath } from '../image-paths.ts';
 import { ArticleContent } from '../components/article-content';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { loadArticle } from './content';
 import { manifest } from '../generated/manifest';
 import ApplesPost from '../posts/apples-cherries-red-raspberries';

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { clientRouteMeta } from './client-metadata';
 import { routeMeta } from './metadata';
 

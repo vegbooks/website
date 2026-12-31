@@ -143,7 +143,6 @@ export function createVegbooksRouteRegistry(basePath = '') {
           lazy(async () => (await import('./search')).SearchPage),
           { meta: metadata }
         );
-        route('/404', NotFoundPage, { meta: metadata });
         route('/{category}', CollectionRoutePage, {
           entries: () => [...categoryEntries],
           loader: ({ params }) => loadCollection('category', params.category),

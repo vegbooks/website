@@ -12,8 +12,7 @@ npm run check
 ```
 
 `npm run check` runs formatting, lint, TypeScript, unit tests, generated-content
-verification, the client build, all 3,903 SSG routes, static output validation,
-and `askr analyze --check`.
+verification, the client build, all 3,903 SSG routes, and static output validation. Lint includes the Askr rules.
 
 ## Regenerating content
 

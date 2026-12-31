@@ -20,9 +20,15 @@ function renderDocument({ appHtml, context }: DocumentRenderArgs) {
   );
 
   const metadata = routeMeta(context.pathname);
+  const initialMetadata = JSON.stringify(metadata).replace(/</g, '\\u003c');
 
   return clientTemplate
-    .replace(/<title(?:\s[^>]*)?>.*?<\/title>/, serializeRouteMeta(metadata))
+    .replace(
+      /<title(?:\s[^>]*)?>.*?<\/title>/,
+      () =>
+        serializeRouteMeta(metadata) +
+        `<script type="application/json" id="vegbooks-route-meta">${initialMetadata}</script>`
+    )
     .replace('<div id="app"></div>', `<div id="app">${appHtml}</div>`);
 }
 

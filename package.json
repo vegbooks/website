@@ -12,40 +12,38 @@
     "verify:build": "node scripts/verify-build.ts",
     "build": "npm run build:client && npm run build:ssg && npm run verify:build",
     "build:client": "vp build --outDir .askr/client",
-    "build:ssg": "askr ssg --config ./ssg.config.ts --output ./dist && cp ./dist/404/index.html ./dist/404.html",
+    "build:ssg": "askr ssg --config ./ssg.config.ts --output ./dist",
     "typecheck": "tsc --noEmit",
     "test": "vp test run",
-    "lint": "vp lint src scripts ssg.config.ts vite.config.ts",
+    "lint": "vp lint --deny-warnings src scripts ssg.config.ts vite.config.ts",
     "fmt": "vp fmt .",
     "fmt:check": "vp fmt . --check",
-    "analyze": "askr analyze --check",
-    "check": "npm run fmt:check && npm run lint && npm run typecheck && npm run test && npm run verify:content && npm run build && npm run analyze",
+    "check": "npm run fmt:check && npm run lint && npm run typecheck && npm run test && npm run verify:content && npm run build",
     "preview": "vp preview --outDir dist"
   },
   "dependencies": {
-    "@askrjs/askr": "0.0.91",
-    "@askrjs/lucide": "^0.0.9",
-    "@askrjs/themes": "^0.0.25"
+    "@askrjs/askr": "0.9.2",
+    "@askrjs/lucide": "^0.9.2",
+    "@askrjs/themes": "^0.9.2"
   },
   "devDependencies": {
-    "@askrjs/cli": "0.0.23",
-    "@askrjs/vite": "0.0.13",
-    "@types/node": "^26.2.0",
-    "image-size": "^2.0.2",
-    "parse5": "^8.0.1",
-    "sharp": "^0.35.3",
-    "typescript": "^7.0.2",
-    "vite-plus": "^0.2.8",
-    "vitest": "^4.1.10"
+    "@askrjs/cli": "0.9.2",
+    "@askrjs/lint": "0.9.2",
+    "@askrjs/vite": "0.9.2",
+    "@types/node": "^26.6.12",
+    "image-size": "^2.4.0",
+    "parse5": "^8.1.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite-plus": "1.12.0"
+  },
+  "overrides": {
+    "@askrjs/cli": {
+      "glob": "15.0.20"
+    },
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
-  },
-  "askr": {
-    "analyze": {
-      "exclude": [
-        ".askr/**"
-      ]
-    }
   }
 }

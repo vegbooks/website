@@ -1,4 +1,5 @@
 import type { PluginOption, UserConfig } from 'vite-plus';
+import { askrLint } from '@askrjs/lint';
 import { askr } from '@askrjs/vite';
 
 function askrPlugin(): PluginOption {
@@ -11,6 +12,7 @@ export default function config(): UserConfig {
     base: basePath ? `${basePath}/` : '/',
     plugins: [askrPlugin()],
     lint: {
+      ...askrLint,
       ignorePatterns: ['.askr/**', 'dist/**', 'node_modules/**'],
     },
     fmt: {

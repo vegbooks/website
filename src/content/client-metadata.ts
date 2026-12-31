@@ -1,9 +1,20 @@
 import type { RouteMeta } from '@askrjs/askr/router';
+import { stripSiteBase } from '../site-base';
 
 const siteUrl = 'https://vegbooks.org';
+const initialPage =
+  typeof document === 'undefined'
+    ? undefined
+    : {
+        path: normalizePath(stripSiteBase(window.location.pathname)),
+        metadata: document.getElementById('vegbooks-route-meta')?.textContent,
+      };
 
 export async function clientRouteMeta(pathname: string): Promise<RouteMeta> {
   const path = normalizePath(pathname);
+  if (initialPage?.path === path && initialPage.metadata) {
+    return JSON.parse(initialPage.metadata) as RouteMeta;
+  }
   if (path === '/') {
     return collectionMeta(
       'Vegbooks Reviews',

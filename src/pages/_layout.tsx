@@ -1,7 +1,6 @@
 import { state, type Props } from '@askrjs/askr';
 import { SearchIcon } from '@askrjs/lucide/icons/search';
-import { onRouteChange } from '@askrjs/askr/resources';
-import { Link } from '@askrjs/askr/router';
+import { Link, onRouteChange } from '@askrjs/askr/router';
 import { NavLink } from '@askrjs/themes/components';
 import { sitePath } from '../site-base';
 import { OptimizedImage } from '../components/optimized-image';
