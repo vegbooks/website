@@ -17,7 +17,6 @@ const navItems = [
 ] as const;
 
 const socialItems = [
-  ['Twitter', 'https://twitter.com/vegbooks', '/assets/social-twitter.png'],
   ['Facebook', 'https://facebook.com/vegbooks', '/assets/social-facebook.png'],
   [
     'Pinterest',
@@ -101,6 +100,7 @@ export function SiteLayout({ children }: Props) {
         <main id="main-content">{children}</main>
         <footer class="site-footer">
           <p>Vegbooks reviews were published from 2009–2021.</p>
+          <p>Built with <a href="https://askrjs.com">AskrJS</a>.</p>
         </footer>
       </div>
     </>
