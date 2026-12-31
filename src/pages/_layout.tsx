@@ -100,7 +100,9 @@ export function SiteLayout({ children }: Props) {
         <main id="main-content">{children}</main>
         <footer class="site-footer">
           <p>Vegbooks reviews were published from 2009–2021.</p>
-          <p>Built with <a href="https://askrjs.com">AskrJS</a>.</p>
+          <p>
+            Built with <a href="https://askrjs.com">AskrJS</a>.
+          </p>
         </footer>
       </div>
     </>
