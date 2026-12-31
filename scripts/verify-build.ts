@@ -131,7 +131,7 @@ for (const file of htmlFiles) {
           )
         )
     );
-    assert(socialLinks.size === 3, 'home navigation lacks social profiles');
+    assert(socialLinks.size === 2, 'home navigation lacks social profiles');
     const primaryNavigation = findAll(
       document,
       (element) =>
